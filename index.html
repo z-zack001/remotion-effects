@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101211">
-<meta name="description" content="绿色放大花字 · Remotion 动效库 01，支持循环播放、慢放与高清下载。">
+<meta name="description" content="Remotion 动效库 · 绿色放大花字与开场英文标题，支持循环播放、慢放与高清下载。">
 <title>绿色放大花字 · Remotion 动效库</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--lime:#91f959;--line:#343836}
 body{margin:0;background:#101211;color:#f6f7f1;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
-main{width:min(92%,1080px,max(740px,calc((100svh - 248px)*16/9)));margin:auto;padding:0 0 30px}
+main{width:min(92%,1080px,max(740px,calc((100svh - 300px)*16/9)));margin:auto;padding:0 0 30px}
 header,.row,nav,button,a,.brand{display:flex;align-items:center;gap:10px}
 header,.row{justify-content:space-between}
 header{height:66px;border-bottom:1px solid var(--line);font-size:14px}
@@ -31,6 +31,15 @@ nav button{justify-content:center;border-radius:6px;min-width:58px;height:32px;f
 nav button[aria-pressed=true]{background:var(--lime);color:#101211}
 .actions>a{margin-left:auto}
 @media(max-width:620px){.title{display:block}small{display:block;margin-top:8px}header{height:58px}.actions{gap:14px}nav{order:3;width:100%}nav button{flex:1;height:38px}.actions>a,.actions>button{min-height:36px}main{width:93%}}
+
+.library{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 0}
+.library a{padding:8px 13px;border-radius:7px;background:#202321;color:#ccc;font-size:14px;border:1px solid transparent}
+.library a[aria-current=page]{color:var(--lime);border-color:var(--lime);background:#192417}
+.library a:hover{color:white}
+.title{margin:16px 0}
+.actions>a+a{margin-left:0}
+[hidden]{display:none!important}
+@media(max-width:620px){.library{gap:6px}.library a{font-size:13px;padding:8px 9px}.actions{font-size:13px;gap:10px}}
 </style>
 </head>
 <body>
@@ -39,8 +48,12 @@ nav button[aria-pressed=true]{background:var(--lime);color:#101211}
 <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v18h4m10 0h4V3h-4"/><path d="M9 7v10l7-5z" fill="currentColor"/></svg>Remotion 动效库</div>
 <a href="https://github.com/z-zack001/remotion-effects" target="_blank" rel="noopener">GitHub 源码 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </header>
+<div class="library" aria-label="选择动效">
+<a href="#01" aria-current="page">01　绿色放大花字</a>
+<a href="#02">02　开场英文标题花字</a>
+</div>
 <div class="row title"><h1><span>01</span>绿色放大花字</h1><small>1080p · 60 fps · 5.07 s</small></div>
-<video id="preview" controls muted loop playsinline preload="auto" aria-label="绿色放大花字动效，无声循环预览" src="./green-quote-1080p.mp4">请下载 MP4 观看动效。</video>
+<video id="preview" controls muted loop playsinline preload="none" aria-label="绿色放大花字动效，无声循环预览">请下载 MP4 观看动效。</video>
 <div class="row actions">
 <button id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>重新播放</button>
 <nav aria-label="播放速度">
@@ -49,7 +62,8 @@ nav button[aria-pressed=true]{background:var(--lime);color:#101211}
 <button aria-pressed="true" data-rate="1">1×</button>
 <button aria-pressed="false" data-rate="1.5">1.5×</button>
 </nav>
-<a href="./green-quote-1080p.mp4" download="green-quote-1080p.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 MP4</a>
+<a id="download" href="./green-quote-1080p.mp4" download="green-quote-1080p.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 MP4</a>
+<a hidden id="alpha" href="./previews/opening-title-alpha.mov" download>透明 MOV ↓</a>
 </div>
 <p hidden id="fallback"><a href="./previews/green-quote.gif">视频暂时无法播放，查看 GIF 预览 ↗</a></p>
 </main>
@@ -60,9 +74,36 @@ function play(){video.play().catch(()=>{});}
 document.getElementById('replay').onclick=()=>{video.currentTime=0;play()};
 speeds.forEach(button=>button.onclick=()=>{video.playbackRate=Number(button.dataset.rate)});
 video.onratechange=()=>speeds.forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.rate)===video.playbackRate));
-video.onerror=()=>document.getElementById('fallback').hidden=false;
-if(video.error)video.onerror();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+const library={
+  '01':['绿色放大花字','./green-quote-1080p.mp4','5.07','./previews/green-quote.gif'],
+  '02':['开场英文标题花字','./previews/opening-title.mp4','2.83','./previews/opening-title.gif']
+};
+const fallback=document.getElementById('fallback');
+video.onerror=()=>{fallback.hidden=false};
+function selectEffect(){
+  const id=location.hash==='#02'?'02':'01';
+  const [name,url,duration,gif]=library[id];
+  document.title=name+' · Remotion 动效库';
+  document.querySelector('h1').innerHTML='<span>'+id+'</span>'+name;
+  document.querySelector('small').textContent='1080p · 60 fps · '+duration+' s';
+  document.querySelectorAll('.library a').forEach(a=>{
+    if(a.hash==='#'+id)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  document.getElementById('alpha').hidden=id!=='02';
+  const download=document.getElementById('download');
+  download.href=url;
+  download.download=url.split('/').pop();
+  fallback.hidden=true;
+  fallback.querySelector('a').href=gif;
+  video.setAttribute('aria-label',name+'，无声循环预览');
+  video.preload='auto';
+  video.src=url;
+  video.load();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+}
+window.addEventListener('hashchange',selectEffect);
+selectEffect();
 </script>
 </body>
 </html>
