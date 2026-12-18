@@ -1,0 +1,21 @@
+{
+  "name": "remotion-effects",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx GreenQuote out/green-quote.mp4 --video-bitrate=50M --image-format=png",
+    "overlay": "remotion render src/index.jsx GreenQuoteOverlay out/green-quote.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png",
+    "vertical": "remotion render src/index.jsx GreenQuoteVertical out/green-quote-vertical.mp4 --video-bitrate=50M --image-format=png"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "5.3.2",
+    "@fontsource/noto-serif-sc": "5.2.7",
+    "@remotion/cli": "4.0.550",
+    "@remotion/zod-types": "4.0.550",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.550",
+    "zod": "4.6.7"
+  }
+}
