@@ -1,3 +1,4 @@
+import {JudicialLibrary} from './judicial/Presets';
 import {StudyLibrary} from './study37';
 import React from 'react';
 import {Composition,registerRoot} from 'remotion';
@@ -39,5 +40,6 @@ const Root=()=> <>
     defaultProps={openingDefaults} {...timing}/>
   <Composition id="OpeningTitleAlpha" component={RisingTitle} schema={openingSchema}
     defaultProps={titleOnly} {...timing}/>
+  <JudicialLibrary/>
 </>;
 registerRoot(Root);

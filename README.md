@@ -1,5 +1,13 @@
 # Remotion 动效库
 
+## 司法的共识 · 52 个可编辑动效
+
+[在线编辑与慢放](https://z-zack001.github.io/remotion-effects/judicial.html) · [使用说明与逐项索引](src/judicial/README.md) · [52 个 MP4](previews/judicial/) · [Remotion 源码](src/judicial/)
+
+在网页中选一段，改字幕，换图片或视频，保存参数。Remotion Studio 中的 Judicial 文件夹可逐个编辑和渲染。示例使用原创矢量人物和虚构文书，横屏 1080p、60 fps、无声。
+
+[![斜图扶正接管全屏](previews/judicial/Judicial-16.jpg)](previews/judicial/Judicial-16.mp4)
+
 ## 韩国消费 · 37 个可编辑预设
 
 [预览与下载](https://z-zack001.github.io/remotion-effects/study37.html) · [使用说明和逐项参数](STUDY37.md) · [独立 MP4](previews/study37) · [源码](src/study37)
