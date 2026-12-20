@@ -1,5 +1,14 @@
 # Remotion 动效库
 
+## 韩国消费 · 37 个可编辑预设
+
+[预览与下载](https://z-zack001.github.io/remotion-effects/study37.html) · [使用说明和逐项参数](STUDY37.md) · [独立 MP4](previews/study37) · [源码](src/study37)
+
+在 Studio 里打开 Study37 文件夹，可替换文案、图片或视频。样片使用原创演示素材，按原参考片段的时长编排。离线浏览请直接打开 study37.html。
+
+[播放 D01 瞳孔穿越](previews/study37/D01.mp4)
+
+
 [01 绿色放大花字](https://z-zack001.github.io/remotion-effects/#01)　·　[02 开场英文标题花字](https://z-zack001.github.io/remotion-effects/#02)
 
 ## 02 · 开场英文标题花字

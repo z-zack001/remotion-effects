@@ -1,3 +1,4 @@
+import {StudyLibrary} from './study37';
 import React from 'react';
 import {Composition,registerRoot} from 'remotion';
 import {z} from 'zod';
@@ -24,6 +25,7 @@ const {background,mask,foreground,...titleOnly}=openingDefaults;
 const timing={width:1920,height:1080,fps:60,durationInFrames:170,
   calculateMetadata:({props})=>({durationInFrames:Math.round(props.seconds*60)})};
 const Root=()=> <>
+  <StudyLibrary/>
   {['GreenQuote','GreenQuoteOverlay','GreenQuoteVertical'].map(id=>{
     const vertical=id==='GreenQuoteVertical';
     const overlay=id==='GreenQuoteOverlay';

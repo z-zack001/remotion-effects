@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韩国消费 · 37 个动效预设</title>
+<style>
+:root{color-scheme:dark;--base:#101211;--panel:#1c201e;--line:#303633;--muted:#a7b1aa;--accent:#a9f680}
+*{box-sizing:border-box}
+body{margin:auto;width:min(94%,1480px);color:#f4f5f1;background:var(--base);font:15px/1.7 system-ui,"PingFang SC",sans-serif}
+header,nav,.row,.tools,.rail{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:16px 0;font-weight:600}
+header span{color:var(--muted);font-size:13px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.2vw,35px);line-height:1.28;letter-spacing:1px}
+h2{font-size:17px}
+h3{font-size:15px;font-weight:550;letter-spacing:.03em}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea,.btn{color:inherit;background:var(--panel);font:inherit;padding:7px 13px;border-radius:7px;border:1px solid var(--line);cursor:pointer}
+input,textarea{cursor:text}
+button:hover,.btn:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent)}
+button.on,.primary{background:var(--accent);border-color:var(--accent);color:#142313;font-weight:650}
+.primary:hover{color:black;background:#d4ffbf}
+.hero{display:grid;grid-template-columns:1.62fr 1fr;gap:3%;padding:28px 0 26px;border-bottom:1px solid var(--line)}
+video{width:100%;aspect-ratio:16/9;object-fit:contain;background:black;display:block;border-radius:9px;accent-color:var(--accent)}
+.tools{gap:6px;margin-top:11px;font-size:13px}
+.tools>*{padding:6px 10px}
+.tools small{margin-left:auto}
+aside{align-self:center}
+aside p{color:#c3cdc7;margin:17px 0;font-size:16px;max-width:42em}
+.kicker{font:600 13px/1.6 ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:.06em}
+#meta{margin:5px 0 13px}
+small{color:var(--muted);font:12px/1.55 ui-monospace,Menlo,monospace}
+.rail{font-size:14px;gap:8px;margin:18px 0 6px}
+.panel{font-size:13px;margin:19px 0 0;border-top:1px solid var(--line);padding-top:13px}
+summary{cursor:pointer;font-weight:600}
+.panel .row{margin-top:8px}
+textarea{font:13px/1.45 ui-monospace,monospace;width:100%;height:205px;resize:vertical;margin:11px 0 1px;tab-size:2}
+code{display:block;background:#161a18;color:#d3e7d8;border-radius:6px;padding:10px;overflow-wrap:anywhere}
+nav{margin:20px 0 12px;gap:8px;font-size:14px}nav input{width:218px;margin-left:auto}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 18px;margin-top:15px}
+.card canvas{width:100%;display:block;aspect-ratio:16/9;border-radius:7px;object-fit:cover;background:var(--panel)}
+.card.active canvas,.card:hover canvas{outline:2px solid var(--accent);outline-offset:-2px}
+.card .row{gap:4px;margin:7px 0 2px}
+footer{padding:27px 0;color:var(--muted);font-size:13px;margin-top:28px;border-top:1px solid var(--line)}
+#tip{color:var(--accent)}
+@media(max-width:940px){.hero{grid-template-columns:1fr;gap:15px;padding-top:16px}#grid{grid-template-columns:repeat(3,1fr)}nav input{margin-left:0}aside p{font-size:15px;margin:10px 0}.tools small{display:none}}
+@media(max-width:620px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}nav input{width:100%}button,input,select,.btn{padding:7px 9px}header span{display:none}.rail{gap:5px;font-size:13px}.card h3{font-size:14px}.tools>*{padding:6px 9px}}
+</style>
+<header><a href="index.html">←　Remotion 动效库</a><span>韩国消费　/　37 个可编辑预设</span><a href="STUDY37.md">使用说明 ↗</a></header>
+<main>
+<section class="hero">
+  <div><video id="preview" controls muted loop playsinline preload="metadata"></video>
+    <div class="tools"><button id="prev">上一条</button><button id="replay">↻ 重播</button><button id="next">下一条</button>
+    <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+    <label><input type="checkbox" id="loop" checked> 循环</label><small>1920 × 1080　/　60 FPS</small></div>
+  </div>
+  <aside>
+    <div id="code" class="kicker"></div><h1 id="title"></h1><div id="meta"></div>
+    <p id="note"></p>
+    <div class="rail"><a id="download" class="btn primary" download>↓ 下载 MP4</a><a class="btn" id="source">组件源码 ↗</a><button id="save">↓ 参数 JSON</button></div>
+    <details class="panel"><summary>编辑参数并在 Remotion 渲染</summary>
+      <p>上方播放器是默认样片。文件路径相对于工程的 public 目录。修改后下载 JSON，放到工程根目录执行下方命令。也可在 Studio 的 Props 面板实时预览。</p>
+      <textarea aria-label="参数 JSON" id="json" spellcheck="false"></textarea>
+      <code id="command"></code>
+      <div class="row"><button id="reset">恢复默认值</button><button id="export">下载当前参数</button></div>
+    </details>
+    <div id="tip" aria-live="polite"></div>
+  </aside>
+</section>
+<nav id="filters" aria-label="分类"><input id="search" type="search" placeholder="按编号、效果或素材搜索" aria-label="搜索预设"></nav>
+<small id="count"></small><section id="grid"></section>
+</main>
+<footer>图片与人物为原创生成的演示素材，图标为示意图。示例不含原片视频或音轨。部分转场含快速闪光，缩略图可静态查看。</footer>
+<script src="study37-data.js"></script>
+<script>
+const {items,guide}=window.study37;
+if(location.protocol!=='file:')document.querySelector('header a:last-child').href='https://github.com/z-zack001/remotion-effects/blob/main/STUDY37.md';
+const groups={all:'全部',titles:'文字包装',cuts:'镜头与转场',figures:'人物与空间',graphics:'图标与图表'};
+const $=id=>document.getElementById(id),v=$('preview'),editor=$('json');
+let group='all',current,shown=items;
+const drafts={};
+for(const [key,label] of Object.entries(groups)){
+  const b=document.createElement('button');b.textContent=label;b.dataset.key=key;b.onclick=()=>{group=key;draw()};
+  $('filters').insertBefore(b,$('search'));
+}
+// Decode at most two sample frames at a time and cache them across filtering.
+const thumbs=new Map(),waiting=new Set(),jobs=[];
+let decoding=0;
+function runQueue(){
+  while(decoding<2 && jobs.length){
+    const id=jobs.shift(),x=items.find(item=>item.id===id);
+    if(!document.querySelector('[data-shot="'+id+'"]')){waiting.delete(id);continue}
+    decoding++;
+    const media=document.createElement('video');
+    media.muted=true;media.playsInline=true;media.preload='metadata';
+    const timer=setTimeout(cleanup,25000);
+    function cleanup(){
+      clearTimeout(timer);media.onloadedmetadata=media.onseeked=media.onerror=null;
+      media.removeAttribute('src');media.load();decoding--;waiting.delete(id);runQueue();
+    }
+    media.onerror=cleanup;
+    media.onloadedmetadata=()=>{media.currentTime=x.cover*x.props.seconds};
+    media.onseeked=()=>{
+      const frame=document.createElement('canvas');frame.width=640;frame.height=360;
+      frame.getContext('2d').drawImage(media,0,0,640,360);
+      thumbs.set(id,frame);
+      const target=document.querySelector('[data-shot="'+id+'"]');
+      if(target)target.getContext('2d').drawImage(frame,0,0);
+      cleanup();
+    };
+    media.src='previews/study37/'+id+'.mp4';
+  }
+}
+const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting)continue;
+    const canvas=entry.target,id=canvas.dataset.shot;
+    observer.unobserve(canvas);
+    if(thumbs.has(id))canvas.getContext('2d').drawImage(thumbs.get(id),0,0);
+    else if(!waiting.has(id)){waiting.add(id);jobs.push(id)}
+  }
+  runQueue();
+},{rootMargin:'220px'});
+function draw(){
+  observer.disconnect();
+  const q=$('search').value.trim().toLowerCase();
+  shown=items.filter(a=>(group==='all'||a.group===group)&&[a.id,a.name,a.props.title,guide[a.id],groups[a.group]].join(' ').toLowerCase().includes(q));
+  $('count').textContent=shown.length+' / 37　·　点击缩略图查看，左右键切换';
+  $('grid').innerHTML=shown.map(x=>'<a class="card '+(current===x?'active':'')+'" href="#'+x.id+'"><canvas width="640" height="360" data-shot="'+x.id+'" aria-hidden="true"></canvas><div class="row"><span class="kicker">'+x.id+'</span><small>'+x.props.seconds.toFixed(2)+' s</small></div><h3>'+x.name+'</h3></a>').join('');
+  document.querySelectorAll('[data-shot]').forEach(c=>{
+    const id=c.dataset.shot,ctx=c.getContext('2d');
+    if(thumbs.has(id))ctx.drawImage(thumbs.get(id),0,0);
+    else{
+      ctx.font='500 50px monospace';ctx.fillStyle='#a7b1aa';ctx.textAlign='center';ctx.fillText(id,320,195);
+      observer.observe(c);
+    }
+  });
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.key===group));
+}
+function defaults(){editor.value=JSON.stringify(current.props,null,2)}
+function openItem(scroll=false){
+  if(current)drafts[current.id]=editor.value;
+  current=items.find(x=>x.id===location.hash.slice(1))||items[0];
+  const {id,name,props,group:family,inTC,outTC}=current;
+  const base='previews/study37/'+id;
+  v.src=base+'.mp4';v.defaultPlaybackRate=v.playbackRate=Number($('speed').value);
+  $('download').href=v.src;$('download').download=id+'-'+name+'.mp4';
+  $('source').href=(location.protocol==='file:'?'':'https://github.com/z-zack001/remotion-effects/blob/main/')+'src/study37/'+family+'.jsx';
+  $('code').textContent=id+'　/　'+groups[family];$('title').textContent=name;
+  $('meta').innerHTML='<small>'+props.seconds.toFixed(2)+' 秒　·　参考 '+inTC+' – '+outTC+'</small>';
+  $('note').textContent=guide[id];$('tip').textContent='';
+  $('command').textContent='npx remotion render src/study37/entry.jsx '+id+' out/'+id+'.mp4 --props=./'+id+'.json';
+  if(drafts[id]!==undefined) editor.value=drafts[id];else defaults();
+  draw();if(scroll)window.scrollTo(0,0);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});
+}
+function step(n){if(shown.length){const i=shown.indexOf(current);location.hash=shown[i<0?0:(i+n+shown.length)%shown.length].id}}
+$('save').onclick=$('export').onclick=()=>{
+ try{const p=JSON.parse(editor.value);if(!p||Array.isArray(p)||typeof p!=='object')throw Error();
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));link.download=current.id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);$('tip').textContent='已生成 '+link.download;
+ }catch(e){$('tip').textContent='请检查 JSON 的引号、逗号与括号。'}
+};
+$('search').oninput=draw;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('reset').onclick=defaults;
+$('speed').onchange=()=>v.defaultPlaybackRate=v.playbackRate=Number($('speed').value);
+$('replay').onclick=()=>{v.currentTime=0;v.play()};$('loop').onchange=()=>v.loop=$('loop').checked;
+document.addEventListener('click',e=>{const a=e.target.closest('.card');if(a&&a.hash===location.hash)window.scrollTo(0,0)});
+document.onkeydown=e=>{if(['TEXTAREA','INPUT','SELECT','VIDEO'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};
+window.onhashchange=()=>openItem(true);openItem();
+</script></html>
