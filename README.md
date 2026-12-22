@@ -1,5 +1,14 @@
 # Remotion 动效库
 
+## 人物财经片 · 52 个 CZ 动效预设
+
+[播放与改字](https://z-zack001.github.io/remotion-effects/cz.html#CZ15) · [原片时间索引与复用说明](src/cz/README.md) · [1,420 行逐秒分析](src/cz/timeline.csv) · [54 段剪辑表](src/cz/references.csv) · [52 条 1080p 样片](previews/cz/)
+
+按抖音作者 Evelyn 爱武林的 CZ 人物片拆解。支持按编号跳转、逐帧慢放、替换本地素材和保存参数。公开演示用自绘插画与示意数据，原片仅在自己的设备上加载。
+
+[![转盘、三叠报道、年份导航与章节标题](src/cz/cover.jpg)](https://z-zack001.github.io/remotion-effects/cz.html#CZ15)
+
+
 ## 司法的共识 · 52 个可编辑动效
 
 [在线编辑与慢放](https://z-zack001.github.io/remotion-effects/judicial.html) · [使用说明与逐项索引](src/judicial/README.md) · [52 个 MP4](previews/judicial/) · [Remotion 源码](src/judicial/)
