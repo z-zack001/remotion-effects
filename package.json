@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "start": "remotion studio src/index.jsx",
+    "metal": "remotion render src/index.jsx MetalBullion out/metal-bullion.mp4 --gl=swangle --image-format=png --video-bitrate=50M --color-space=bt709 --concurrency=3",
+    "metal:alpha": "remotion render src/index.jsx MetalBullionAlpha out/metal-bullion-alpha.mov --gl=swangle --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png --concurrency=3",
     "render": "remotion render src/index.jsx GreenQuote out/green-quote.mp4 --video-bitrate=50M --image-format=png",
     "overlay": "remotion render src/index.jsx GreenQuoteOverlay out/green-quote.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png",
     "vertical": "remotion render src/index.jsx GreenQuoteVertical out/green-quote-vertical.mp4 --video-bitrate=50M --image-format=png",

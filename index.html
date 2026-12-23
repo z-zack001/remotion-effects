@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101211">
-<meta name="description" content="Remotion 动效库 · 绿色放大花字与开场英文标题，支持循环播放、慢放与高清下载。">
+<meta name="description" content="Remotion 动效库 · 绿色放大花字、开场英文标题与立体金属字，支持循环播放、慢放与高清下载。">
 <title>绿色放大花字 · Remotion 动效库</title>
 <style>
 *{box-sizing:border-box}
@@ -53,6 +53,7 @@ nav button[aria-pressed=true]{background:var(--lime);color:#101211}
 <a href="./study37.html">韩国消费　37 个动效预设 ↗</a>
 <a href="#01" aria-current="page">01　绿色放大花字</a>
 <a href="#02">02　开场英文标题花字</a>
+<a href="#03">03　金属字与金银条</a>
 <a href="./judicial.html">司法的共识　52 个可编辑预设 ↗</a>
 </div>
 <div class="row title"><h1><span>01</span>绿色放大花字</h1><small>1080p · 60 fps · 5.07 s</small></div>
@@ -66,6 +67,7 @@ nav button[aria-pressed=true]{background:var(--lime);color:#101211}
 <button aria-pressed="false" data-rate="1.5">1.5×</button>
 </nav>
 <a id="download" href="./green-quote-1080p.mp4" download="green-quote-1080p.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 MP4</a>
+<a hidden id="metal-guide" href="https://github.com/z-zack001/remotion-effects/tree/main/src/metal-bullion">改字、字号和时长 ↗</a>
 <a hidden id="alpha" href="./previews/opening-title-alpha.mov" download>透明 MOV ↓</a>
 </div>
 <p hidden id="fallback"><a href="./previews/green-quote.gif">视频暂时无法播放，查看 GIF 预览 ↗</a></p>
@@ -79,26 +81,30 @@ speeds.forEach(button=>button.onclick=()=>{video.playbackRate=Number(button.data
 video.onratechange=()=>speeds.forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.rate)===video.playbackRate));
 const library={
   '01':['绿色放大花字','./green-quote-1080p.mp4','5.07','./previews/green-quote.gif'],
-  '02':['开场英文标题花字','./previews/opening-title.mp4','2.83','./previews/opening-title.gif']
+  '02':['开场英文标题花字','./previews/opening-title.mp4','2.83','./previews/opening-title.gif'],
+  '03':['立体金属字与金银条下落','./previews/metal-bullion.mp4','0.93','./previews/metal-bullion.jpg']
 };
 const fallback=document.getElementById('fallback');
 video.onerror=()=>{fallback.hidden=false};
 function selectEffect(){
-  const id=location.hash==='#02'?'02':'01';
+  const id=['#02','#03'].includes(location.hash)?location.hash.slice(1):'01';
   const [name,url,duration,gif]=library[id];
   document.title=name+' · Remotion 动效库';
   document.querySelector('h1').innerHTML='<span>'+id+'</span>'+name;
-  document.querySelector('small').textContent='1080p · 60 fps · '+duration+' s';
+  document.querySelector('small').textContent='1080p · '+(id==='03'?30:60)+' fps · '+duration+' s';
   document.querySelectorAll('.library a').forEach(a=>{
     if(a.hash==='#'+id)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
   document.getElementById('alpha').hidden=id!=='02';
+  document.getElementById('metal-guide').hidden=id!=='03';
+  if (id==='03') video.poster=gif; else video.removeAttribute('poster');
   const download=document.getElementById('download');
   download.href=url;
   download.download=url.split('/').pop();
   fallback.hidden=true;
   fallback.querySelector('a').href=gif;
+  fallback.querySelector('a').textContent=id==='03'?'查看金属字定帧 ↗':'视频暂时无法播放，查看 GIF 预览 ↗';
   video.setAttribute('aria-label',name+'，无声循环预览');
   video.preload='auto';
   video.src=url;

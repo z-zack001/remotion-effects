@@ -1,5 +1,13 @@
 # Remotion 动效库
 
+## 03 · 立体金属字与金银条下落
+
+[循环预览与慢放](https://z-zack001.github.io/remotion-effects/#03) · [修改文字、字号和时长](src/metal-bullion/README.md) · [1080p 样片](previews/metal-bullion.mp4) · [可直接改的参数](src/metal-bullion/example.json)
+
+在 Remotion Studio 选择 `MetalBullion`，在 Props 里改 `text`、`fontSize` 和 `seconds`。默认「几百亿」为 28 帧。选择 `MetalBullionAlpha` 可分别导出透明字层、金银条或两层组合。
+
+[![立体金属字与金银条下落](previews/metal-bullion.jpg)](https://z-zack001.github.io/remotion-effects/#03)
+
 ## 人物财经片 · 52 个 CZ 动效预设
 
 [播放与改字](https://z-zack001.github.io/remotion-effects/cz.html#CZ15) · [原片时间索引与复用说明](src/cz/README.md) · [1,420 行逐秒分析](src/cz/timeline.csv) · [54 段剪辑表](src/cz/references.csv) · [52 条 1080p 样片](previews/cz/)

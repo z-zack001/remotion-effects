@@ -2,6 +2,7 @@ import {CZLibrary} from './cz/Presets';
 import {JudicialLibrary} from './judicial/Presets';
 import {StudyLibrary} from './study37';
 import React from 'react';
+import {MetalComposition} from './metal-bullion';
 import {Composition,registerRoot} from 'remotion';
 import {z} from 'zod';
 import {zColor} from '@remotion/zod-types';
@@ -27,6 +28,7 @@ const {background,mask,foreground,...titleOnly}=openingDefaults;
 const timing={width:1920,height:1080,fps:60,durationInFrames:170,
   calculateMetadata:({props})=>({durationInFrames:Math.round(props.seconds*60)})};
 const Root=()=> <>
+  <MetalComposition/>
   <CZLibrary/>
   <StudyLibrary/>
   {['GreenQuote','GreenQuoteOverlay','GreenQuoteVertical'].map(id=>{
